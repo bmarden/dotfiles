@@ -25,7 +25,6 @@ export EDITOR=nvim
 
 # mise settings
 export MISE_ENV_FILE=.env
-export MISE_NODE_DEFAULT_PACKAGES_FILE="$XDG_CONFIG_HOME/mise/default-node-packages"
 
 # 1password settings
 export OP_ACCOUNT="my.1password.com"

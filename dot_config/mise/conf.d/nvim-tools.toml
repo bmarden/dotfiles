@@ -32,5 +32,6 @@ uv = "latest"
 "npm:dockerfile-language-server-nodejs" = "latest"
 "npm:@tailwindcss/language-server" = "latest"
 "npm:@actions/languageserver" = "latest"
+"npm:git-removed-branches" = "2.3.1"
 "github:github/copilot-language-server-release" = { version = "latest", version_prefix = "" }
 "github:microsoft/vscode-js-debug" = { version = "latest", asset_pattern = "js-debug-dap-*.tar.gz" }

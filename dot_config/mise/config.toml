@@ -1,0 +1,7 @@
+[settings.write_targets]
+tools = "~/.config/mise/conf.d/tools.toml"
+
+[settings]
+go_set_gobin = true
+experimental = true
+minimum_release_age_excludes = ["go"]
