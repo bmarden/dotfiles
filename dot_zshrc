@@ -1,7 +1,7 @@
 # vim: set filetype=zsh:
 # # .zshrc
 # #
-
+# shuck: disable-file=C001
 # shellcheck disable=SC1090,SC1091,SC2296
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
@@ -28,15 +28,15 @@ ZIM_CONFIG_FILE="${ZSH_CONFIG_HOME}/zimrc"
 
 # # Download zimfw plugin manager if missing.
 if [[ ! -e ${ZIM_HOME}/zimfw.zsh ]]; then
-  curl -fsSL --create-dirs -o "${ZIM_HOME}"/zimfw.zsh \
-    https://github.com/zimfw/zimfw/releases/latest/download/zimfw.zsh
+	curl -fsSL --create-dirs -o "${ZIM_HOME}"/zimfw.zsh \
+		https://github.com/zimfw/zimfw/releases/latest/download/zimfw.zsh
 fi
 
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#3b4048,underline'
 
 # # Install missing modules, and update ${ZIM_HOME}/init.zsh if missing or outdated.
 if [[ ! ${ZIM_HOME}/init.zsh -nt ${ZIM_CONFIG_FILE} ]]; then
-  . "${ZIM_HOME}"/zimfw.zsh init -q
+	. "${ZIM_HOME}"/zimfw.zsh init -q
 fi
 
 zstyle ':zim:completion' dumpfile ${XDG_CACHE_HOME}/zsh/zcompdump
@@ -66,7 +66,10 @@ autoload -Uz bashcompinit
 # # highlight, exits the menu, and inserts a space (no more "failed isearch")
 # Helpful when completing a path and you want to add a space after the path without having to press Tab again.
 zmodload -i zsh/complist
-accept-and-space() { zle accept-search; zle .self-insert; }
+accept-and-space() {
+	zle accept-search
+	zle .self-insert
+}
 zle -N accept-and-space
 bindkey -M menuselect ' ' accept-and-space
 
@@ -94,7 +97,7 @@ HISTFILE="$XDG_STATE_HOME/zsh/history"
 setopt list_packed
 # share history across multiple zsh sessions
 setopt append_history
-# add more data to history file 
+# add more data to history file
 setopt extended_history
 # adds commands as they are typed, not at shell exit
 setopt inc_append_history
@@ -106,7 +109,7 @@ setopt hist_find_no_dups
 setopt hist_ignore_dups
 # remove command from history list when first character is a space
 setopt hist_ignore_space
-# when entering a line with history expansion, don't execute the line 
+# when entering a line with history expansion, don't execute the line
 setopt hist_verify
 # when writing out history file, older commands that duplicate newer ones are omitted
 setopt hist_save_no_dups
@@ -136,7 +139,7 @@ eval "$("$(brew --prefix)"/bin/zsh-patina activate)"
 
 # Load shell settings
 if [ -d "$XDG_CONFIG_HOME/shell" ]; then
-  for file in "$XDG_CONFIG_HOME"/shell/*.zsh; do
-    . "$file"
-  done
+	for file in "$XDG_CONFIG_HOME"/shell/*.zsh; do
+		. "$file"
+	done
 fi

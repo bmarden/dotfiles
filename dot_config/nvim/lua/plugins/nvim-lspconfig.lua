@@ -62,13 +62,16 @@ return {
           end,
         },
         bashls = {
-          filetypes = { "sh", "bash", "zsh" },
+          filetypes = { "sh", "bash" },
           settings = {
             bashIde = {
               -- Disable unused variable warnings
               shellcheckArguments = { "-e", "SC2034" },
             },
           },
+        },
+        shuck = {
+          filetypes = { "zsh" },
         },
         cssls = {
           settings = {
