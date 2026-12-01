@@ -1,15 +1,15 @@
 ---@module "atlas"
 return {
   'emrearmagan/atlas.nvim',
+  -- dir = '/Users/bmarden/repos/atlas.nvim/',
   dependencies = {
     'nvim-tree/nvim-web-devicons', -- optional but recommended
     'MeanderingProgrammer/render-markdown.nvim', -- optional but recommended
-    -- "esmuellert/codediff.nvim", -- optional (PullRequest diff)
-    -- "sindrets/diffview.nvim", -- optional; or "dlyongemallo/diffview-plus.nvim"
   },
   keys = {
     { '<leader>gp', '<cmd>Atlas pulls<CR>', desc = 'Atlas - Open pull requests' },
     { '<leader>gc', '<cmd>Atlas create pr<CR>', desc = 'Atlas - Create PR' },
+    { '<leader>gi', '<cmd>Atlas issues<CR>', desc = 'Atlas - Open issues' },
   },
   -- See Configuration below
   ---@type AtlasConfig
@@ -18,32 +18,37 @@ return {
       ---@type AtlasGitHubConfig
       github = {
         enabled = true,
-        -- token = os.getenv("GITHUB_TOKEN"),
         username = 'bmarden',
       },
+      linear = { token = vim.env.LINEAR_TOKEN, cache_ttl = 300 },
     },
     pulls = {
+      worktree = {
+        link = {
+          'node_modules',
+          '.venv',
+        },
+      },
       -- delete_notes = false, -- Delete local PR notes after approval or merge.
       default_merge_method = 'squash',
-      default_delete_branch = false,
+      default_delete_branch = true,
       git_transport = 'ssh', -- "https" or "ssh" for Atlas-managed Git remotes.
 
-      -- description = {
-      --   include_summary = true,
-      --   include_commit_hashes = true,
-      --   include_related = true,
-      --   include_diffstat = false,
-      -- },
-
+      description = {
+        include_summary = true,
+        include_commit_hashes = true,
+        include_related = true,
+        include_diffstat = false,
+      },
       -- Replaces the built-in Conventional Comments templates.
-      -- comment_templates = {
-      --   insert_mode = true, -- Enter Insert mode after applying a template.
-      --   items = {
-      --     { label = "Suggestion", text = "suggestion: " },
-      --     { label = "Issue", text = "issue: " },
-      --     { label = "Nitpick", text = "nitpick: " },
-      --   },
-      -- },
+      comment_templates = {
+        insert_mode = true, -- Enter Insert mode after applying a template.
+        items = {
+          { label = 'L1', text = 'L1: ' },
+          { label = 'L2', text = 'L2: ' },
+          { label = 'L3', text = 'L3: ' },
+        },
+      },
 
       diff = {
         -- Any command that accepts explicit <base>...<head> Git revisions.
@@ -60,10 +65,6 @@ return {
         compact_context_lines = 3, -- Context lines shown around hunks in compact mode.
         lsp = {
           enabled = true,
-          link = {
-            'node_modules',
-            '.venv',
-          },
         },
         explorer = {
           grouped = true, -- Group changed files by directory.
@@ -80,12 +81,6 @@ return {
         paths = {
           ['Amenity-Health/*'] = '~/code/*',
         },
-        -- settings = {
-        --   ["your-workspace/atlas"] = {
-        --     readme = "README.md", -- optional, defaults to README.md
-        --     pr_template = ".github/pull_request_template.md", -- optional, defaults to .github/pull_request_template.md
-        --   },
-        -- },
       },
       ---@type AtlasGitHubPullsConfig
       github = {
@@ -130,6 +125,33 @@ return {
             ['Drafts'] = 'is:pr is:draft',
             ['Review requested'] = 'is:pr team-review-requested-user:@me state:open archived:false sort:updated-desc',
             ['Recently merged'] = 'is:pr is:merged sort:updated-desc',
+          },
+        },
+      },
+    },
+    issues = {
+      linear = {
+        views = {
+          {
+            name = 'Assigned',
+            key = '1',
+            layout = 'compact',
+            filter = {
+              assignee = { isMe = { eq = true } },
+              state = { type = { nin = { 'completed', 'canceled', 'duplicate' } } },
+            },
+          },
+          {
+            name = 'Created',
+            key = '2',
+            layout = 'compact',
+            filter = { creator = { isMe = { eq = true } } },
+          },
+          {
+            name = 'Team',
+            key = '3',
+            filter = { team = { key = { eq = 'MEMB' } } },
+            -- search = "login", -- Optional text search within the filter.
           },
         },
       },

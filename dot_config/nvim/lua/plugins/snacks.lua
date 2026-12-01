@@ -1,13 +1,15 @@
 ---@module 'snacks'
 return {
   {
-    "folke/snacks.nvim",
+    'folke/snacks.nvim',
     keys = {
-      { "<leader>e", false },
-      { "<leader>E", false },
-      { "<leader>fe", false },
-      { "<leader>fE", false },
-      { "<leader>gp", false },
+      { '<leader>e', false },
+      { '<leader>E', false },
+      { '<leader>fe', false },
+      { '<leader>fE', false },
+      { '<leader>gp', false },
+      { '<leader>gi', false },
+      { '<leader>gI', false },
     },
     ---@type snacks.Config
     opts = {
@@ -16,24 +18,24 @@ return {
         line_length = 100000,
       },
       dashboard = {
-        enabled = vim.env.KITTY_SCROLLBACK_NVIM ~= "true",
+        enabled = vim.env.KITTY_SCROLLBACK_NVIM ~= 'true',
         preset = {
           keys = {
-            { icon = "", key = "p", desc = "Projects", action = ":lua Snacks.picker.projects()" },
-            { icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
-            { icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
-            { icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
-            { icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
+            { icon = '', key = 'p', desc = 'Projects', action = ':lua Snacks.picker.projects()' },
+            { icon = ' ', key = 'f', desc = 'Find File', action = ":lua Snacks.dashboard.pick('files')" },
+            { icon = ' ', key = 'n', desc = 'New File', action = ':ene | startinsert' },
+            { icon = ' ', key = 'g', desc = 'Find Text', action = ":lua Snacks.dashboard.pick('live_grep')" },
+            { icon = ' ', key = 'r', desc = 'Recent Files', action = ":lua Snacks.dashboard.pick('oldfiles')" },
             {
-              icon = " ",
-              key = "c",
-              desc = "Config",
+              icon = ' ',
+              key = 'c',
+              desc = 'Config',
               action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})",
             },
-            { icon = " ", key = "s", desc = "Restore Session", section = "session" },
-            { icon = " ", key = "x", desc = "Lazy Extras", action = ":LazyExtras" },
-            { icon = "󰒲 ", key = "l", desc = "Lazy", action = ":Lazy" },
-            { icon = " ", key = "q", desc = "Quit", action = ":qa" },
+            { icon = ' ', key = 's', desc = 'Restore Session', section = 'session' },
+            { icon = ' ', key = 'x', desc = 'Lazy Extras', action = ':LazyExtras' },
+            { icon = '󰒲 ', key = 'l', desc = 'Lazy', action = ':Lazy' },
+            { icon = ' ', key = 'q', desc = 'Quit', action = ':qa' },
           },
         },
       },
@@ -56,13 +58,13 @@ return {
         enabled = false,
         animate = {
           duration = { step = 10, total = 100 },
-          easing = "linear",
+          easing = 'linear',
         },
         -- faster animation when repeating scroll after delay
         animate_repeat = {
           delay = 50, -- delay in ms before using the repeat animation
           duration = { step = 3, total = 20 },
-          easing = "linear",
+          easing = 'linear',
         },
       },
     },
