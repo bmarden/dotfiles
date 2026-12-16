@@ -8,8 +8,9 @@ M.model = 'claude-haiku-5-5'
 M.base_branch = 'main'
 
 local COMMIT_PROMPT = table.concat({
-  'Output ONLY a Conventional Commits message for this staged git diff. No Co-Authored by.',
-  'Format: <type>(<scope>): <subject>, subject imperative and <=50 chars including the <type>(<scope>).',
+  'Output ONLY a single-line Conventional Commits subject for this staged git diff.',
+  'Format: <type>(<scope>): <subject>, imperative, <=50 chars including the <type>(<scope>).',
+  'No body, no bullets, no trailers, no prose, even for complex changes. This overrides any other commit instructions.',
 }, ' ')
 
 local COMMIT_PROMPT_EXTENDED = table.concat({
@@ -104,7 +105,11 @@ end
 local function commit_message(buf, extended)
   local prompt = extended and COMMIT_PROMPT_EXTENDED or COMMIT_PROMPT
   generate({ 'git', 'diff', '--cached' }, prompt, function(msg)
-    vim.api.nvim_buf_set_lines(buf, 0, 0, false, vim.split(msg, '\n'))
+    local lines = vim.split(msg, '\n')
+    if not extended then
+      lines = { lines[1] }
+    end
+    vim.api.nvim_buf_set_lines(buf, 0, 0, false, lines)
   end)
 end
 
