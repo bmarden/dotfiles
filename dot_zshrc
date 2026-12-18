@@ -11,12 +11,6 @@
 #   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 # fi
 
-# Activate mise before zimfw, because a zim rebuild runs the completion
-# generators in zimrc and several of those CLIs (clerk, eas) are npm shims with
-# a `#!/usr/bin/env node` shebang. Without node on PATH they fail and truncate
-# their completion file to zero bytes.
-eval "$(mise activate zsh)"
-
 # # Use zim's degit tool to install modules
 zstyle ':zim:zmodule' use 'degit'
 
@@ -35,8 +29,15 @@ fi
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#3b4048,underline'
 
 # # Install missing modules, and update ${ZIM_HOME}/init.zsh if missing or outdated.
+# A rebuild runs the completion generators in zimrc, and several of those CLIs
+# (clerk, eas) are npm shims with a `#!/usr/bin/env node` shebang. Without node
+# on PATH they fail and truncate their completion file to zero bytes. The
+# subshell keeps mise's env out of this shell until it's activated below.
 if [[ ! ${ZIM_HOME}/init.zsh -nt ${ZIM_CONFIG_FILE} ]]; then
-	. "${ZIM_HOME}"/zimfw.zsh init -q
+	(
+		eval "$(mise env -s zsh)"
+		. "${ZIM_HOME}"/zimfw.zsh init -q
+	)
 fi
 
 zstyle ':zim:completion' dumpfile ${XDG_CACHE_HOME}/zsh/zcompdump
@@ -61,6 +62,10 @@ autoload -Uz bashcompinit
 
 # # Initialize modules.
 . "${ZIM_HOME}"/init.zsh
+
+# Activate mise after zimfw: it calls compinit if completion isn't loaded yet,
+# which makes zim's completion module warn and run compinit a second time.
+eval "$(mise activate zsh)"
 
 # # In the completion menu's incremental search, Space accepts the current
 # # highlight, exits the menu, and inserts a space (no more "failed isearch")
