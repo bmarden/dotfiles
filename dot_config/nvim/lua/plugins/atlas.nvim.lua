@@ -157,6 +157,10 @@ return {
       },
     },
     keymaps = {
+      ui = {
+
+        refresh_view = '<C-r>',
+      },
       pulls = {
         review = {
           show_details = '<localleader>k',
